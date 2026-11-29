@@ -229,6 +229,9 @@ in
       specify the amount of memory in MiB that gets allocated to the build VM
       This can be useful if you want to build images with a more involved NixOS config
       The default is disko.memSize which defaults to ${builtins.toString options.disko.memSize.default} MiB
+    * --dest <path>
+      specify the directory path to output resulting images into
+      By default $PWD will be used
     USAGE
     }
 
@@ -263,6 +266,11 @@ in
           exit 1
         fi
         build_memory=$2
+        shift 1
+        ;;
+      --dest)
+        dst="$2"
+        export out="$dst"
         shift 1
         ;;
       *)
